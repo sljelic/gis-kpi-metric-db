@@ -12,3 +12,18 @@ Revision `0001` and existing database revision state are preserved. This reposit
 ## Unified Python registry
 
 Use ordinary pip package versions through the configured single internal index. This deployment repository is not built or uploaded as a package. See [REGISTRY.md](REGISTRY.md) for endpoint configuration, read credentials and container netrc secrets.
+
+## Working-date metric rollout (2026-11-30)
+
+Install data-service 1.3.0. Jobs requires interval 1.2.0 and calculator 1.3.0 as well.
+For a jobs-managed database run jobs `alembic upgrade head` to the merged
+20261130_workdays revision before deploying calculations/reports. It adds nullable
+integer metrics.working_days and seeds the 2024–2027 holiday table without overriding
+existing title/year dates. Existing metrics need recalculation; do not infer their
+day counts by dividing seconds. Open tickets use the calculation timestamp as end.
+Workdays count distinct local dates with any remaining counted working time.
+
+The service package also ships a separate CLI history for service-only installations;
+do not mix that history with jobs Alembic on the same database. This repository stays
+deployment-only and publishes no Python distribution. Refresh the Power BI Import
+model only after the upgraded calculation succeeds.
