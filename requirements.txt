@@ -1,0 +1,1 @@
+gis-kpi-metric-data-service[postgres]==1.3.0
